@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>www.康董霞天天开心.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+        
+        .text-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #e94057;
+            margin-bottom: 50px;
+            transition: all 0.5s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .countdown {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #e94057;
+            margin-bottom: 50px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #e94057;
+            transform: rotate(45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #e94057;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -50px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -50px;
+        }
+        
+        .heart-text {
+            position: relative;
+            z-index: 1;
+            transform: rotate(-45deg);
+        }
+        
+        .big-heart {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #e94057;
+            transform: rotate(45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 1s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .big-heart:before,
+        .big-heart:after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #e94057;
+            border-radius: 50%;
+        }
+        
+        .big-heart:before {
+            top: -150px;
+            left: 0;
+        }
+        
+        .big-heart:after {
+            top: 0;
+            left: -150px;
+        }
+        
+        .big-heart-text {
+            position: relative;
+            z-index: 1;
+            transform: rotate(-45deg);
+        }
+        
+        @media (max-width: 768px) {
+            .text-display {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                font-size: 3rem;
+            }
+            
+            .heart {
+                width: 80px;
+                height: 80px;
+                font-size: 12px;
+            }
+            
+            .heart:before,
+            .heart:after {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .heart:before {
+                top: -40px;
+            }
+            
+            .heart:after {
+                left: -40px;
+            }
+            
+            .big-heart {
+                width: 200px;
+                height: 200px;
+                font-size: 1.5rem;
+            }
+            
+            .big-heart:before,
+            .big-heart:after {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .big-heart:before {
+                top: -100px;
+            }
+            
+            .big-heart:after {
+                left: -100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-display {
+                font-size: 1.5rem;
+            }
+            
+            .countdown {
+                font-size: 2.5rem;
+            }
+            
+            .heart {
+                width: 60px;
+                height: 60px;
+                font-size: 10px;
+                padding: 15px;
+            }
+            
+            .heart:before,
+            .heart:after {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .heart:before {
+                top: -30px;
+            }
+            
+            .heart:after {
+                left: -30px;
+            }
+            
+            .big-heart {
+                width: 150px;
+                height: 150px;
+                font-size: 1.2rem;
+            }
+            
+            .big-heart:before,
+            .big-heart:after {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .big-heart:before {
+                top: -75px;
+            }
+            
+            .big-heart:after {
+                left: -75px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-display" id="textDisplay">康董霞希望你</div>
+        <div class="countdown" id="countdown"></div>
+        <div class="hearts-container" id="heartsContainer"></div>
+        <div class="big-heart" id="bigHeart">
+            <div class="big-heart-text">你已经很棒了，别太累</div>
+        </div>
+    </div>
+    
+    <script>
+        // 关心的话语
+        const caringMessages = [
+            "好好吃饭，照顾好自己",
+            "早点休息，别熬夜",
+            "有不开心的事可以跟我说",
+            "每天都要开心快乐",
+            "记得多穿点，别着凉",
+            "梦想成真",
+            "记得多喝水，别上火",
+            "好好照顾自己",
+            "平安喜乐，万事顺意",
+            "慢慢来，一切都会好",
+            "好好吃饭，好好睡觉",
+            "平安喜乐，万事顺意"
+        ];
+        
+        // 获取DOM元素
+        const textDisplay = document.getElementById('textDisplay');
+        const countdown = document.getElementById('countdown');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const bigHeart = document.getElementById('bigHeart');
+        
+
+        
+        // 3秒倒计时
+        setTimeout(() => {
+            countdown.style.opacity = '1';
+            countdown.textContent = '3';
+            
+            setTimeout(() => {
+                countdown.textContent = '2';
+            }, 1000);
+            
+            setTimeout(() => {
+                countdown.textContent = '1';
+            }, 2000);
+            
+            setTimeout(() => {
+                countdown.style.opacity = '0';
+                createHearts();
+            }, 3000);
+        }, 500);
+        
+        // 创建爱心
+        function createHearts() {
+            const containerWidth = heartsContainer.offsetWidth;
+            const containerHeight = heartsContainer.offsetHeight;
+            const centerX = containerWidth / 2;
+            const centerY = containerHeight / 2;
+            
+            // 创建7个爱心
+            caringMessages.forEach((message, index) => {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = `<div class="heart-text">${message}</div>`;
+                    
+                    // 初始位置在中心
+                    heart.style.left = `${centerX - 50}px`;
+                    heart.style.top = `${centerY - 50}px`;
+                    heart.style.opacity = '1';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // 延迟后分散到屏幕各处
+                    setTimeout(() => {
+                        // 计算容器尺寸，确保爱心不重叠且完整显示
+                        const heartWidth = 100;
+                        const heartHeight = 100;
+                        const padding = 20;
+                        
+                        // 计算网格位置，确保爱心均匀分布
+                        const cols = Math.floor(containerWidth / (heartWidth + padding));
+                        const rows = Math.floor(containerHeight / (heartHeight + padding));
+                        
+                        // 根据索引计算位置
+                        const col = index % cols;
+                        const row = Math.floor(index / cols);
+                        
+                        const randomX = col * (heartWidth + padding) + padding/2;
+                        const randomY = row * (heartHeight + padding) + padding/2;
+                        
+                        heart.style.left = `${randomX}px`;
+                        heart.style.top = `${randomY}px`;
+                        heart.style.transform = `rotate(45deg) scale(1.2)`;
+                    }, 500);
+                }, index * 300);
+            });
+            
+            // 所有爱心分散后，合成大爱心
+            setTimeout(() => {
+                // 隐藏所有小爱心
+                const hearts = document.querySelectorAll('.heart');
+                hearts.forEach(heart => {
+                    heart.style.opacity = '0';
+                });
+                
+                // 隐藏康董霞希望你文字
+                textDisplay.style.opacity = '0';
+                
+                // 显示大爱心
+                setTimeout(() => {
+                    bigHeart.style.opacity = '1';
+                    bigHeart.style.left = `${centerX - 150}px`;
+                    bigHeart.style.top = `${centerY - 150}px`;
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
